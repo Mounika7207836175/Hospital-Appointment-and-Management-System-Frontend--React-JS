@@ -8,11 +8,11 @@ const StaffNavbar = () => {
   const navigate = useNavigate();
 
   const tabs = [
-    { name: 'Dashboard', path: '/staff/dashboard' },
+    { name: 'Dashboard', path: '/staff' },
     { name: 'Patients', path: '/staff/patients' },
     { name: 'Appointments', path: '/staff/appointments' },
     { name: 'Records', path: '/staff/records' },
-    { name: 'Prescriptions', path: '/staff/prescriptions' }
+    
   ];
 
   const isActive = (path) => location.pathname === path;

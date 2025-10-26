@@ -1,13 +1,13 @@
 import React from 'react';
 import './Header.css';
-// import heartbeatIcon from './heartbeat-icon.png'; // Replace with your actual logo path
- 
+import logo from '../../../assets/logo.jpg';
+
 const Header = () => {
   return (
     <header className="header">
       <div className="header-left">
         <div className="logo-container">
-          {/* <img src={heartbeatIcon} alt="MediTrack Logo" className="logo" /> */}
+          <img src={logo} alt="MediTrack Logo" className="logo" />
         </div>
         <div className="title-container">
           <div className="main-title">MediTrack</div>
@@ -20,5 +20,5 @@ const Header = () => {
     </header>
   );
 };
- 
+
 export default Header;

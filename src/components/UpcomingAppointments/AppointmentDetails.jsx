@@ -1,37 +1,3 @@
-// import React from 'react';
-// import './UpcomingAppointments.css'; // This is correct for modal styling
-// import AppointmentDetailsDisplay from './AppointmentDetailsDisplay'; 
-
-// // You'll need CSS for the 'modal-overlay' and 'modal-content' classes
-// // (assuming the AppointmentDetails component is the modal/popup)
-// export const AppointmentDetails = ({ appointment, onClose }) => {
-//     if (!appointment) return null;
-
-//     // Prepare the data structure to pass to the reusable component
-//     const displayData = {
-//         // Pass all properties as is
-//         ...appointment,
-//     };
-
-//     return (
-//         <div className="modal-overlay" onClick={onClose}>
-//             <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-//                 <div className="modal-header">
-//                     <h2>Appointment Details</h2>
-//                     <button className="close-btn" onClick={onClose}>&times;</button>
-//                 </div>
-                
-//                 {/* isBookingConfirmation is set to false here, which tells 
-//                   AppointmentDetailsDisplay to HIDE the patient row.
-//                 */}
-//                 <AppointmentDetailsDisplay
-//                     appointmentData={displayData}
-//                     isBookingConfirmation={false}
-//                 />
-//             </div>
-//         </div>
-//     );
-// };
 import React, { useState } from 'react'; // <-- Ensure useState is imported
 import './UpcomingAppointments.css'; 
 import AppointmentDetailsDisplay from './AppointmentDetailsDisplay'; 
@@ -77,11 +43,11 @@ export const AppointmentDetails = ({ appointment, onClose, onCancelSuccess }) =>
     };
 
     return (
-        <div className="modal-overlay" onClick={onClose}>
-            <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+        <div className="patient-modal-overlay" onClick={onClose}>
+            <div className="patient-modal-content" onClick={(e) => e.stopPropagation()}>
                 <div className="modal-header">
                     <h2>Appointment Details</h2>
-                    <button className="close-btn" onClick={onClose}>&times;</button>
+                    <button className="patient-close-btn" onClick={onClose}>&times;</button>
                 </div>
                 
                 {/* Display Cancellation Error */}

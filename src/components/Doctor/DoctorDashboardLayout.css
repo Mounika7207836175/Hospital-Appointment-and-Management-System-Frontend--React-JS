@@ -1,0 +1,141 @@
+/* --- Global Layout and Variables --- */
+:root {
+    --color-main-green: #00796b; 
+    --color-bg-light: #f7fcf7; 
+    --color-text-dark: #333333; 
+    --color-text-muted: #666666; 
+    --color-border-light: #e0e0e0;
+    --color-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
+    --color-doctor-bg: #e8f5e9; 
+}
+
+.doctor-page-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: var(--color-bg-light); 
+    min-height: 100vh;
+}
+
+/* --- New Integrated Navbar Styling (Copied from StaffNavbar) --- */
+
+.doctor-layout-navbar { /* Corresponds to the new top-level div in the JSX */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f5f5f5;
+    padding: 12px 20px;
+    border-bottom: 1px solid #ddd;
+    font-family: 'Segoe UI', sans-serif;
+    margin-bottom: 30px; /* Space below the navbar */
+    border-radius: 8px; /* Added slight rounding */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.navbar-left {
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-links {
+    display: flex;
+    gap: 80px; /* Adjusted gap for longer doctor links */
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-links a.active {
+    background-color: #e0f2f1; /* Light green background */
+    color: var(--color-main-green); 
+    border-bottom: 2px solid var(--color-main-green);
+    font-weight: 600;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.profile-info span {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.profile-info small {
+    font-size: 12px;
+    color: #666;
+}
+
+.signout-btn {
+    background-color: #d32f2f;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background-color 0.2s;
+}
+
+.signout-btn:hover {
+    background-color: #c62828;
+}
+
+
+/* --- Other General Layout Styles (Kept for completeness) --- */
+
+.help-icon {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 45px;
+    height: 45px;
+    background-color: var(--color-main-green);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+}
+
+/* Card UI style that was in shared file */
+.card-panel {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: var(--color-shadow); 
+    padding: 30px;
+}
+
+/* Inside DoctorDashboardLayout.css */
+
+.doctor-layout-navbar {
+    /* ... other styles ... */
+    margin-bottom: 30px; /* This creates space between the navbar and the content below it */
+}
+
+.content-area {
+    /* Ensure no padding/margin issues here */
+    padding: 0;
+    /* You may want to ensure this main area has a lower z-index if elements were fighting */
+    position: relative; 
+    z-index: 1; 
+}

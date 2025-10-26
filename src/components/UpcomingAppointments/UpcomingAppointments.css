@@ -1,7 +1,7 @@
 /* src/components/Appointments/UpcomingAppointments.css */
 
 /* === GLOBAL PAGE CONTAINER STYLES === */
-.modal-overlay {
+.patient-modal-overlay {
     /* Full-screen positioning */
     position: fixed; 
     top: 0;
@@ -21,7 +21,7 @@
 }
 
 /* --- CRITICAL MODAL CONTENT STYLES --- */
-.modal-content {
+.patient-modal-content {
     background: white; /* Must have a background color! */
     padding: 30px;
     border-radius: 8px;
@@ -51,7 +51,7 @@
     margin-bottom: 20px;
 }
 
-.close-btn {
+.patient-close-btn {
     background: none;
     border: none;
     font-size: 24px;
@@ -79,7 +79,7 @@
     position: absolute;
     top: 40px; /* Adjust as needed */
     right: 40px; /* Adjust as needed */
-    background-color: #007bff; /* Primary Blue */
+    background-color: #2c9185; /* Primary Blue */
     color: white;
     border: none;
     padding: 8px 18px; /* Smaller padding for a compact button */
@@ -92,7 +92,7 @@
 }
 
 .book-top-right-btn:hover {
-    background-color: #0056b3;
+    background-color: #00796b;
 }
 
 
@@ -132,9 +132,9 @@
 /* === Upcoming Appointments Section Heading === */
 .upcoming-appointments-section h2 {
     font-size: 24px;
-    color: #555;
+    color: #00796b;
     margin-top: 40px; /* Space from previous sections/header */
-    margin-bottom: 20px;
+    margin-bottom: 40px;
     padding-left: 5px; /* Small indent for alignment */
     /* Add a subtle underline if desired: border-bottom: 1px solid #f0f0f0; */
 }
@@ -150,7 +150,7 @@
 
 
 /* === APPOINTMENT CARD STYLES (AppointmentCard.jsx) === */
-.appointment-card {
+.patient-appointment-card {
     flex: 0 0 auto; /* Don't grow, don't shrink, take auto width */
     width: 350px; /* Fixed width for each card, adjust as per Figma */
     border: 1px solid #e0e0e0;
@@ -164,12 +164,12 @@
     justify-content: space-between; /* Pushes footer to bottom */
 }
 
-.appointment-card:hover {
+.patient-appointment-card:hover {
     transform: translateY(-3px);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
 }
 
-.card-content {
+.patient-card-content {
     flex-grow: 1; /* Allows content to take available space */
 }
 

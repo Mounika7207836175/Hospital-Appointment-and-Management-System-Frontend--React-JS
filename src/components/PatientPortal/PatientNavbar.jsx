@@ -15,12 +15,12 @@ const PatientNavbar = () => {
     
     // Tabs matching the Patient Dashboard design tabs
     const tabs = [
-        { name: 'Dashboard', path: '/patient/dashboard' }, 
-        { name: 'Medical History', path: '/patient/records' },
+        { name: 'Dashboard', path: '/patient' }, 
+        { name: 'Medical History', path: '/patient/medical-records' },
         { name: 'Appointments', path: '/patient/appointments' },
         { name: 'Book Appointment', path: '/patient/book-appointment' },
-        { name: 'Notifications', path: '/patient/notifications' },
-        { name: 'Profile', path: '/patient/profile' }
+        // { name: 'Notifications', path: '/patient/notifications' },
+        // { name: 'Profile', path: '/patient/profile' }
     ];
 
     //  Dynamic Name Logic:
@@ -56,9 +56,9 @@ const PatientNavbar = () => {
     return (
         <div className="patient-navbar"> 
             
-            <div className="navbar-left">
+            <div className="patient-navbar-left">
                 {/* Tab Links */}
-                <div className="nav-links">
+                <div className="patient-nav-links">
                     {tabs.map((tab) => (
                         <Link
                             key={tab.name}
@@ -73,7 +73,7 @@ const PatientNavbar = () => {
 
             <div className="navbar-right">
                 <FaUserCircle size={32} color="#00796b" /> {/* Brand green icon */}
-                <div className="profile-info">
+                <div className="patient-profile-info">
                     {/* 🎯 Dynamic Name Display */}
                     <span className="fw-bold">{patientName}</span>
                     <small className="text-muted">Patient User</small>

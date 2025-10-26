@@ -29,8 +29,8 @@ const AppointmentCard = ({ appointment, onViewDetails }) => {
     // }
 
     return (
-        <div className="appointment-card">
-            <div className="card-content">
+        <div className="patient-appointment-card">
+            <div className="patient-card-content">
                 <div className="card-header-main">
                     <div className="doctor-info-header">
                         <h3>{appointment.doctor}</h3>

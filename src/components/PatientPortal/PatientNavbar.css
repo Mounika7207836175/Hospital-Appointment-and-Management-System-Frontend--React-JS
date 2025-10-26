@@ -18,12 +18,12 @@
     box-shadow: 0 2px 4px rgba(0,0,0,0.05);
 }
 
-.navbar-left {
+.patient-navbar-left {
     display: flex;
     align-items: center;
 }
 
-.nav-links {
+.patient-nav-links {
     display: flex;
     margin-left: 20px;
 }
@@ -89,15 +89,15 @@
     color: var(--patient-brand-green);
 }
 
-.profile-info {
+.patient-profile-info {
     display: flex;
     flex-direction: column;
     text-align: right;
     line-height: 1.2;
 }
-.profile-info span {
+.patient-profile-info span {
     font-size: 0.9rem;
 }
-.profile-info small {
+.patient-profile-info small {
     font-size: 0.75rem;
 }

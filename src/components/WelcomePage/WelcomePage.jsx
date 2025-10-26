@@ -2,14 +2,12 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import './WelcomePage.css';
 import doctorImage from '../../assets/doctorimage.jpg'; // Make sure this path is correct
-import InternalLayout from '../Layout/InternalLayout';
 
 const WelcomePage = () => {
   const navigate = useNavigate();
 
   return (
-    <InternalLayout>
-      <section className="welcome-page">
+    <section className="welcome-page">
       {/* Section 1: Image + Message */}
       <div className="intro-section">
         <div className="intro-image">
@@ -53,7 +51,6 @@ const WelcomePage = () => {
         </div>
       </div>
     </section>
-    </InternalLayout>
   );
 };
 

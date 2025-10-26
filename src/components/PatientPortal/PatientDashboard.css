@@ -12,19 +12,19 @@
 }
 
 /* Staff/Patient Layout Container */
-.dashboard {
+.patient-dashboard {
     /* Ensures content is centered and takes up a reasonable width */
     max-width: 1200px;
     margin: 0 auto;
     padding: 20px;
 }
 
-.dashboard-content {
+.patient-dashboard-content {
     padding: 20px 0;
 }
 
 /* --- 1. Summary Cards Section (Matching StaffDashboard 4-column grid) --- */
-.summary-cards {
+.patient-summary-cards {
     display: grid;
     /* This sets the 4-column structure seen in the staff dashboard */
     grid-template-columns: repeat(4, 1fr); 
@@ -32,48 +32,50 @@
     margin-bottom: 40px;
 }
 
-.summary-cards .card {
+.patient-summary-cards .patient-card {
     background-color: white;
     border-radius: 12px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
     padding: 20px;
     display: flex;
+    flex-direction: column; /* 👈 Add this */
     align-items: center;
-    gap: 15px;
+    gap: 10px; /* Optional: reduce gap for better spacing */
     height: 100%; 
     border: 1px solid var(--border-light);
+    text-align: center; /* 👈 Optional: center text */
 }
 
-.summary-cards .icon {
+.patient-summary-cards .patient-icon {
     font-size: 2.5rem;
 }
 
-.summary-cards .card p {
+.patient-summary-cards .patient-card p {
     margin: 0;
     color: var(--text-muted);
     font-size: 1rem;
 }
 
-.summary-cards .card h3 {
+.patient-summary-cards .patient-card h3 {
     margin: 5px 0 2px 0;
     font-size: 2rem;
     font-weight: 700;
     color: var(--text-dark);
 }
 
-.summary-cards .card small {
+.patient-summary-cards .patient-card small {
     color: var(--text-muted);
     font-size: 0.85rem;
 }
 
 /* Specific styling for the patient Health Score card */
-.summary-cards .health-card {
+.patient-summary-cards .health-card {
     background-color: var(--bg-light-green); 
     border-color: #c8e6c9; 
 }
 
 /* --- 2. Quick Actions Section (Matching StaffDashboard 3-column grid) --- */
-.quick-actions h2 {
+.patient-quick-actions h2 {
     font-size: 1.5rem;
     font-weight: 600;
     margin-bottom: 20px;
@@ -82,19 +84,19 @@
     color: var(--text-dark);
 }
 
-.quick-actions .icon {
+.patient-quick-actions .patient-icon {
     font-size: 1.5rem;
     margin-right: 10px;
 }
 
-.actions {
+.patient-actions {
     display: grid;
     /* This sets the 3-column structure seen in the staff dashboard quick actions */
     grid-template-columns: repeat(3, 1fr); 
     gap: 20px;
 }
 
-.action-btn {
+.patient-action-btn {
     background-color: white;
     border: 1px solid var(--border-light);
     border-radius: 12px;
@@ -105,27 +107,32 @@
     transition: all 0.2s ease-in-out;
 }
 
-.action-btn:hover {
+.patient-card:hover{
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+    border-color: var(--medi-accent-green);
+}
+.patient-action-btn:hover {
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
     transform: translateY(-2px);
     border-color: var(--medi-accent-green);
 }
 
-.action-btn .icon { /* Changed from .action-icon to .icon for Lucide consistency */
+.patient-action-btn .patient-icon { /* Changed from .action-icon to .icon for Lucide consistency */
     font-size: 2rem;
     margin-bottom: 10px;
     color: var(--medi-accent-green); 
     display: block;
 }
 
-.action-btn span {
+.patient-action-btn span {
     display: block;
     font-size: 1.1rem;
     font-weight: 600;
     color: var(--text-dark);
 }
 
-.action-btn small {
+.patient-action-btn small {
     color: var(--text-muted);
     font-size: 0.85rem;
 }

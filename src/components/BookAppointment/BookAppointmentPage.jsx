@@ -18,7 +18,7 @@ const mockAppointmentTypes = [
 ];
 
 const mockSpecializations = [
-    'Cardiology', 'Neurology', 'Orthopedics', 'Pediatrics', 'Ophthalmology', 'General Medicine', 'Dermatology'
+    'Cardiology', 'Neurology', 'Orthopedics', 'Pediatrics', 'Ophthalmology', 'General Medicine', 'Dermatology', 'Nephrology'
 ];
 // --- END MOCK DATA ---
 

@@ -35,9 +35,21 @@
 
 
 /* --- LAYOUT AND SCROLL FIX (Main Fix) --- */
-.signin-page-wrapper {
+/* .signin-page-wrapper {
     min-height: 100vh;
-    overflow: hidden; /* Prevent scrolling if browser adds extra space */
+    overflow: hidden; 
+} */
+
+.signin-page-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #fff;
+}
+
+.input-group-text {
+    margin-top: 8px;
 }
 
 .signin-left-panel {

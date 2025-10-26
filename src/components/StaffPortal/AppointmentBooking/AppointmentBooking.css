@@ -1,0 +1,137 @@
+.dashboard-container {
+  font-family: 'Segoe UI', sans-serif;
+  padding: 20px;
+  background-color: #f4f6f8;
+}
+
+/* Header and Button Section */
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin: 20px 0;
+}
+
+.header-text {
+  text-align: left;
+}
+
+.header-text h2 {
+  margin: 0;
+  font-size: 24px;
+  color: #00796b;
+}
+
+.header-text p {
+  margin: 6px 0 0;
+  font-size: 15px;
+  color: #555;
+}
+
+.register-btn-top {
+  background-color: #00796b;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.register-btn-top:hover {
+  background-color: #00796b;
+}
+
+/* Search Bar */
+.search-bar {
+  margin-bottom: 20px;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 12px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+/* Appointment Cards */
+.patient-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.patient-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  border: 1px solid #ddd;
+}
+
+/* User Icon Avatar */
+.avatar-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.patient-details {
+  flex: 1;
+  text-align: left;
+}
+
+.patient-details h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  color: #008080;
+}
+
+.patient-details p {
+  margin: 4px 0;
+  font-size: 14px;
+  color: #333;
+}
+
+.status {
+  font-weight: bold;
+  text-transform: capitalize;
+}
+
+.status.confirmed {
+  color: green;
+}
+
+.status.pending {
+  color: orange;
+}
+
+/* Action Buttons */
+.record-actions {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.record-actions button {
+  background-color: #d6cece;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}

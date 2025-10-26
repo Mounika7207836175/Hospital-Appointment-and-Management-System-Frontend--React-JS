@@ -1,0 +1,99 @@
+.patient-history-page {
+    position: relative;
+}
+
+/* Search Bar (Top Right) */
+.search-bar-container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+    position: relative;
+    top: -65px; 
+    right: 0;
+}
+
+.search-input {
+    padding: 10px 15px;
+    padding-left: 40px; 
+    border: 1px solid var(--color-border-light);
+    border-radius: 10px; 
+    font-size: 14px;
+    width: 250px;
+    background-color: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+    border-color: var(--color-main-green);
+    outline: none;
+    box-shadow: 0 0 0 0.1rem rgba(0, 121, 107, 0.25);
+}
+
+.search-icon {
+    position: absolute;
+    right: 220px; 
+    color: var(--color-text-muted);
+    font-size: 16px;
+    z-index: 10;
+}
+
+/* Selection Card */
+.selection-card {
+    text-align: center;
+    max-width: 650px;
+    margin: 40px auto; 
+    padding: 50px;
+}
+
+.large-icon {
+    color: #ced4da;
+    margin-bottom: 20px;
+    font-size: 50px;
+}
+
+.select-patient-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    margin-bottom: 10px;
+}
+
+.select-patient-subtitle {
+    font-size: 15px;
+    color: var(--color-text-muted);
+    margin-bottom: 40px;
+}
+
+/* Patient Buttons */
+.patient-list-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.patient-btn {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+    padding: 15px 25px;
+    background-color: #ffffff;
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+    font-size: 16px;
+    color: #495057;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.patient-btn:hover {
+    background-color: var(--color-bg-light);
+    border-color: var(--color-main-green);
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+}
+
+.user-icon-small {
+    color: var(--color-main-green);
+    font-size: 14px;
+}

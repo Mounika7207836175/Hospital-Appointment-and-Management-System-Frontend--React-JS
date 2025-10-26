@@ -1,3 +1,4 @@
+import React from 'react';
 import './Footer.css';
 import phoneIcon from '../../../icons/phone.svg';
 import emailIcon from '../../../icons/email.svg';
