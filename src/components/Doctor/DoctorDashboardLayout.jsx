@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { UserCircle } from 'lucide-react'; 
 import './DoctorDashboardLayout.css'; 
-
+import './PatientHistory.css';
 import { useAuth } from '../../context/AuthContext';
 import { useRoleService } from '../../services/RoleService'; 
 

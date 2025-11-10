@@ -14,13 +14,10 @@ const API_ENDPOINTS = {
     Staff: 'https://localhost:7243/api/Users/register-staff',
 };
 
-// Password validation: at least 8 chars, 1 uppercase, 1 lowercase, 1 number
-// const validatePassword = (password) => /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,}$/.test(password);
 const validatePassword = (password) => /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d@]{8,}$/.test(password);
 
 const Register = () => {
     const navigate = useNavigate();
-    // --- State Initialization ---
     const [formData, setFormData] = useState({
         firstName: '', lastName: '', email: '', password: '',
         phone: '', gender: '', role: '',
@@ -33,7 +30,6 @@ const Register = () => {
     const [loading, setLoading] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
 
-    // --- Handlers ---
     const handleChange = (e) => {
         const { name, value } = e.target;
         setFormData(prev => ({ ...prev, [name]: value }));
@@ -42,14 +38,11 @@ const Register = () => {
     const handleGoHome = () => {
         navigate('/');
     };
-
-    // --- handleSubmit ---
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError('');
         setSuccess('');
 
-        // --- Improved, Specific Validation Logic ---
         const { firstName, lastName, email, password, phone, gender, role, dob, address, specialization, regYear, staffRole } = formData;
 
         if (!firstName || !lastName || !email || !password || !phone || !gender || !role) {
@@ -60,22 +53,21 @@ const Register = () => {
             setError('Password does not meet the criteria (min 8 chars, 1 uppercase, 1 lowercase, 1 number).');
             return;
         }
-        
-        // --- Conditional Payload & Validation ---
+
         let conditionalPayload = {};
         if (role === 'Patient') {
             if (!dob || !address) {
                 setError('As a Patient, you must provide your Date of Birth and Address.');
                 return;
             }
-            // ✅ FIX: Use camelCase keys to match backend expectations
+
             conditionalPayload = { dateOfBirth: dob, address: address };
         } else if (role === 'Doctor') {
             if (!specialization || !regYear) {
                 setError('As a Doctor, you must provide your Specialization and Registration Year.');
                 return;
             }
-            // ✅ FIX: Use the exact camelCase keys from your working Postman request
+
             conditionalPayload = { 
                 specialization: specialization, 
                 yearOfRegistration: new Date(regYear, 0, 1).toISOString() 
@@ -85,16 +77,14 @@ const Register = () => {
                 setError('As a Staff member, you must select your specific role (e.g., Nurse).');
                 return;
             }
-             // ✅ FIX: Use camelCase key
+
             conditionalPayload = { staffRole: staffRole };
         }
 
-        // --- API Call ---
         const apiUrl = API_ENDPOINTS[role];
         setLoading(true);
 
         try {
-            // ✅ FIX: Construct the final payload with all keys in camelCase to match your working Postman request
             const apiPayload = {
                 firstName: firstName,
                 lastName: lastName,
@@ -106,7 +96,7 @@ const Register = () => {
             };
 
             await axios.post(apiUrl, apiPayload);
-            setSuccess(`✅ ${role} account created! Redirecting to Sign In...`);
+            setSuccess(` ${role} account created! Redirecting to Sign In...`);
 
             setTimeout(() => { navigate('/sign-in'); }, 2000);
 
@@ -123,7 +113,6 @@ const Register = () => {
         }
     };
     
-    // --- Conditional Field Renderer (No changes needed) ---
     const renderConditionalFields = () => {
         switch (formData.role) {
             case 'Patient':

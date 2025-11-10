@@ -2,9 +2,6 @@
 import React from 'react';
 import { useState } from 'react';
 import './UpcomingAppointments.css'; // Ensure styling is imported
-// const onehandle()=>{
-
-    // }
 const AppointmentCard = ({ appointment, onViewDetails }) => {
     // Use it like this:
     <button onClick={() => onViewDetails(appointment)}>View Details</button>
@@ -24,9 +21,7 @@ const AppointmentCard = ({ appointment, onViewDetails }) => {
                 return 'status-scheduled'; // Default to a neutral/scheduled state
         }
     };
-    // const view () =>{
-    //     return
-    // }
+
 
     return (
         <div className="patient-appointment-card">

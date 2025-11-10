@@ -1,13 +1,9 @@
-/* 1. Reduce the global font size for the form card */
 .card {
-    /* Set a slightly smaller base font size for the entire form */
     font-size: 0.9rem;
     padding: initial;
 }
 
-/* 2. Make the specific form elements smaller */
 .form-label {
-    /* Make the labels slightly smaller and ensure they are dark */
     font-size: 0.85rem;
     font-weight: 600;
     color: #495057;
@@ -15,20 +11,16 @@
 }
 
 .form-control, .form-select, .input-group-text {
-    /* Reduce the height and font size of the inputs themselves */
     font-size: 0.9rem;
     padding: 0.4rem 0.75rem;
     height: calc(1.5em + 0.8rem + 2px);
 }
 
-/* Incorporate the user's requested header class (register-header) */
 .register-header {
-    /* Ensure the header content is centered */
     text-align: center; 
     margin-bottom: 1.5rem; /* Standard space below the header */
 }
 
-/* Custom Branding for the 'M' logo */
 .logo {
   background-color: #00665c; /* The main green color */
   color: white;
@@ -44,13 +36,13 @@
   flex-shrink: 0;
 }
 
-/* FIX APPLIED HERE: Centering the logo and title unit */
+/* FIX APPLIED HERE: e unit */
 .logo-and-title {
-  display: flex;         /* Make children (logo and h1) display inline */
-  align-items: center;   /* Vertically align them */
-  justify-content: center; /* Center items if the container is wide (using Bootstrap's text-center on parent usually handles this, but explicitly centering here helps) */
-  margin: 0 auto;        /* Use auto margins to center the entire flex container block */
-  margin-bottom: 0;      /* Remove bottom margin, spacing is handled by the parent .register-header or the surrounding elements */
+  display: flex;         
+  align-items: center;   
+  justify-content: center;
+  margin: 0 auto;        
+  margin-bottom: 0;      
 }
 
 .title.text-success.fs-4.fw-bold {
@@ -59,19 +51,17 @@
     margin-top: 0 !important; 
     line-height: 1; 
 }
-
-/* Adjusted size for 'Create Your Account' */
 .create-account-title {
-    font-size: 1.2rem !important; /* Smaller size */
-    font-weight: 600 !important; /* Slightly less bold */
-    margin-top: 10px !important; /* Adjusted top spacing */
-    margin-bottom: 5px !important; /* Adjusted bottom spacing */
+    font-size: 1.2rem !important;
+    font-weight: 600 !important; 
+    margin-top: 10px !important; 
+    margin-bottom: 5px !important;
     color: #00665c!important;
 }
 
 
 .subtitle.text-muted {
-    font-size: 0.8rem !important; /* Ensure consistent subtitle size */
+    font-size: 0.8rem !important; 
     margin-top: 0 !important; 
     line-height: 1.3;
 }

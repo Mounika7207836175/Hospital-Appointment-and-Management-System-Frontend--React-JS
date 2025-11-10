@@ -2,18 +2,16 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import './SignIn.css';
 import { AiOutlineEye, AiOutlineLock } from 'react-icons/ai';
-import Layout from '../Layout/InternalLayout.jsx'; //  Correct import path
-import { useAuth } from '../../context/AuthContext'; //  Correct import path
+import Layout from '../Layout/InternalLayout.jsx'; //
+import { useAuth } from '../../context/AuthContext'; 
 
 const SignIn = () => {
-    // 1. Initialize Hooks and Context variables
-    const { login, error: authError,forceLogin } = useAuth(); // Access login function and error state from context
+    const { login, error: authError,forceLogin } = useAuth(); 
     const navigate = useNavigate();
 
     // State Initialization
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-    // const [selectedRole, setSelectedRole] = useState(''); 
     const [showPassword, setShowPassword] = useState(false);
     const [localError, setLocalError] = useState('');
     const [loading, setLoading] = useState(false);
@@ -36,27 +34,19 @@ const SignIn = () => {
             return;
         }
 
-
-        // 🎯 ACTION: Replace SIMULATED LOGIN with the actual API call from AuthContext
         try {
             const result = await login(email, password);
 
             if (result.success) {
-                // Determine the correct path and remove spaces (e.g., "Hospital Staff" -> "hospitalstaff")
                 console.log(`Login successful. Role is: ${result.role}`);
                 const rolePath = result.role.toLowerCase().replace(/\s/g, '');
-
-                // Navigate to the role-specific dashboard (e.g., /patient/dashboard)
                 navigate(`/${rolePath}`);
 
             } else {
-                // If login failed (e.g., 401 response), the error is already set in AuthContext
-                // We use the message returned from the context's login function for display
                 setLocalError(result.message || 'Login failed. Please check your credentials or selected role.');
             }
 
         } catch (err) {
-            // This catch block handles unexpected network issues not caught inside AuthContext
             setLocalError('Network error. Check console and ensure the backend is running.');
         } finally {
             setLoading(false);
@@ -70,6 +60,13 @@ const SignIn = () => {
                 {/* RIGHT SECTION: Sign In Form */}
                 <div className="signin-right-panel d-flex  align-items-center justify-content-center p-4 p-md-5">
                     <div className="card shadow-lg p-5 bg-white form-card">
+                        
+                       <div className="back-button-wrapper mb-3">
+                            <Link to="/" className="btn btn-outline-secondary custom-back-btn">
+                                ← Back to Welcome
+                            </Link>
+                        </div>
+
 
                         <div className="text-center mb-4">
                             <h2 className="fs-4 fw-bold text-main-green">Sign in</h2>
@@ -116,7 +113,6 @@ const SignIn = () => {
                                 </Link>
                             </div> */}
 
-                            {/* DISPLAY ERROR: Show validation error OR API error from AuthContext */}
                             {(localError || authError) && (
                                 <p className="alert alert-danger p-2 text-center" style={{ fontSize: '0.8rem', marginBottom: '0' }}>
                                     {localError || authError}

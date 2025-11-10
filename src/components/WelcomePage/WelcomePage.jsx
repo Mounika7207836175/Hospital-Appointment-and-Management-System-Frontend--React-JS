@@ -1,14 +1,13 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import './WelcomePage.css';
-import doctorImage from '../../assets/doctorimage.jpg'; // Make sure this path is correct
-
+import doctorImage from '../../assets/doctorimage.jpg';
+ 
 const WelcomePage = () => {
   const navigate = useNavigate();
-
+ 
   return (
     <section className="welcome-page">
-      {/* Section 1: Image + Message */}
       <div className="intro-section">
         <div className="intro-image">
           <img src={doctorImage} alt="Doctor with patient" />
@@ -28,7 +27,7 @@ const WelcomePage = () => {
           </div>
         </div>
       </div>
-
+ 
       {/* Section 2: Get Started */}
       <div className="get-started">
         <h3>Get Started</h3>
@@ -53,5 +52,5 @@ const WelcomePage = () => {
     </section>
   );
 };
-
+ 
 export default WelcomePage;

@@ -7,12 +7,7 @@ import './UpcomingAppointments.css';
 import { fetchPatientAppointments } from '../../api/AppointmentApi';
 import { useAuth } from '../../context/AuthContext';
 import { AppointmentDetails } from './AppointmentDetails';
-import axios from 'axios';
-// -----------------------------------------------------------
-// Helper Functions (Modified to support 30-minute duration and Ongoing status)
-// -----------------------------------------------------------
 const getTimeFromSlotId = (slotId) => {
-    // This map ensures we have a time string for accurate date comparison
     const slotMap = {
         1: '09:00', 2: '09:30', 3: '10:00', 4: '10:30', 
         5: '11:00', 6: '11:30', 7: '13:00', 8: '13:30', 
@@ -32,13 +27,6 @@ const calculateFee = (specialization) => {
     return 1500;
 };
 
-/**
- * Determines the current status: Upcoming, Ongoing, Completed, or Cancelled.
- * @param {string} appointmentDateString - The date string (e.g., '2025-10-22').
- * @param {number} timeSlotId - The ID of the time slot.
- * @param {string} currentStatus - The existing status from the API.
- * @returns {string} The computed status.
- */
 const getAppointmentStatus = (appointmentDateString, timeSlotId, currentStatus) => {
     if (currentStatus === 'Cancelled') {
         return 'Cancelled';
@@ -48,7 +36,7 @@ const getAppointmentStatus = (appointmentDateString, timeSlotId, currentStatus) 
     // Start time of the appointment
     const appointmentStart = new Date(`${appointmentDateString} ${timeString}`);
     // End time is 30 minutes after the start time
-    const appointmentEnd = new Date(appointmentStart.getTime() + 30 * 60000); // Add 30 minutes in milliseconds
+    const appointmentEnd = new Date(appointmentStart.getTime() + 30 * 60000);
     
     const now = new Date();
     
@@ -64,19 +52,14 @@ const getAppointmentStatus = (appointmentDateString, timeSlotId, currentStatus) 
     }
 };
 
-// Checks if the appointment is NOW or in the FUTURE (used for sorting)
 const isUpcoming = (appointmentDateString, timeSlotId) => {
     if (!appointmentDateString) return false;
     
     const timeString = getTimeFromSlotId(timeSlotId);
     const appointmentDateTime = new Date(`${appointmentDateString} ${timeString}`);
     const now = new Date();
-    
-    // An appointment is 'upcoming' if the start time is greater than the current time.
-    // This is used for sorting: upcoming vs. past/completed.
     return appointmentDateTime > now;
 };
-// -----------------------------------------------------------
 
 
 const UpcomingAppointmentsPage = () => {
@@ -102,8 +85,7 @@ const UpcomingAppointmentsPage = () => {
         setAppointments(prevAppointments => 
             prevAppointments.map(app => 
                 app.id === cancelledAppointmentId 
-                    // CRITICAL FIX: Ensure the local status is set to 'Cancelled' 
-                    // and then re-sort the list if needed (though mapping usually keeps order).
+ 
                     ? { ...app, status: 'Cancelled' } 
                     : app
             ).sort((a, b) => { // Re-sort to put 'Cancelled' items correctly in the history

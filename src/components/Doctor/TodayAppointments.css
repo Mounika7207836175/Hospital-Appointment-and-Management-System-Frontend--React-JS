@@ -1,188 +1,283 @@
-/* Note: CSS variables for colors are in DoctorDashboardShared.css */
+/* src/components/DoctorDashboard/TodayAppointments.css */
 
-/* Appointment Statistics Grid (UNCHANGED) */
-.stat-content {
-    display: flex; /* Makes the content a flex container */
-    flex-direction: column; /* Stacks the count and label vertically */
-    justify-content: center; /* Centers the stack if necessary */
-}
-.stats-grid {
-    display: flex;
-    gap: 20px;
-    margin-bottom: 30px;
+/* ====================================================================
+// ⭐ REMOVED STATS GRID STYLES
+// ==================================================================== */
+
+/* Hide the unused stat containers */
+.stats-grid, .stat-box, .stat-icon-wrapper {
+    display: none; 
 }
 
-.stat-box {
-    flex: 1;
-    background-color: #ffffff;
-    border-radius: 12px;
-    padding: 15px 20px;
-    display: flex;
-    align-items: center;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-    border: 1px solid var(--color-border-light);
+
+/* ====================================================================
+// ⭐ APPOINTMENT LIST STYLES (Focus of this update)
+// ==================================================================== */
+
+/* --- Container for the List --- */
+.appointment-list-box .appointment-list {
+    padding: 15px 0;
+    background-color: #ffffff; 
 }
 
-.stat-icon-wrapper {
-    width: 40px;
-    height: 40px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-right: 15px;
+/* --- Individual Appointment Item --- */
+.appointment-list-box .appointment-item {
+    padding: 15px 20px; 
+    border-bottom: 1px solid #e0e0e0; /* Solid line for better separation */
+    cursor: pointer;
+    transition: background-color 0.2s;
 }
 
-.stat-icon {
-    font-size: 18px;
-    color: white;
+.appointment-list-box .appointment-item:hover {
+    background-color: #fafafa;
 }
 
-/* Color codes for Stat Boxes (UNCHANGED) */
-.stat-box.total .stat-icon-wrapper { background-color: #5bc0de; }
-.stat-box.completed .stat-icon-wrapper { background-color: #00796b;  }
-.stat-box.in-progress .stat-icon-wrapper { background-color: #ffc107; }
-.stat-box.scheduled .stat-icon-wrapper { background-color: #fd7e14; }
-
-.stat-count {
-    font-size: 26px;
-    font-weight: 700;
-    color: var(--color-text-dark);
-}
-
-.stat-label {
-    font-size: 13px;
-    color: var(--color-text-muted);
-}
-
-/* Schedule Panel (UNCHANGED) */
-.schedule-header {
-    font-size: 20px;
-    color: var(--color-text-dark);
-    font-weight: 600;
-    border-bottom: 1px solid var(--color-border-light);
-    padding-bottom: 15px;
-    margin-top: 0;
-    margin-bottom: 0;
-}
-
-/* Appointment List Item */
-.appointment-list {
-    padding-top: 10px;
-}
-
-.appointment-item {
-    padding: 20px 0;
-    border-bottom: 1px solid #f8f9fa; 
-    transition: all 0.2s ease-in-out; /* Smooth transition for status changes */
-}
-
-.appointment-item:last-child {
+.appointment-list-box .appointment-item:last-child {
     border-bottom: none;
 }
 
+/* --- ⭐ NEW: The Appointment Item Layout Grid ⭐ --- */
 .appointment-grid {
-    display: grid;
-    grid-template-columns: 140px 280px 1fr 280px; 
-    align-items: center;
-}
-
-.time-info {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    justify-content: space-between;
+    align-items: center; /* Vertically align content in the middle */
+    gap: 20px;
+    /* Defines a flexible layout for Time | Patient Info | Details */
 }
 
-.time {
+/* --- 1. Time & Status Column (Fixed Width) --- */
+.appointment-grid .time-info {
+    flex-shrink: 0; /* Prevents this section from shrinking */
+    width: 140px; /* Fixed width for consistent time display */
+    text-align: left;
+}
+
+.appointment-grid .time {
+    font-size: 16px;
     font-weight: 600;
-    color: var(--color-text-dark);
-    margin-bottom: 8px;
+    color: var(--color-text-dark, #333);
+    margin-bottom: 4px;
 }
 
-.status-tag {
-    padding: 3px 10px;
-    border-radius: 12px;
+.appointment-grid .status-tag {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 700;
     text-transform: uppercase;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); /* Subtle shadow for tag */
+    color: white;
 }
 
-/* --- Status-Based Appointment Item Styling --- */
-
-/* Completed Appointment Item Styling */
-.appointment-item.completed {
-    /* Subtle background to indicate completion, keeping it clean */
-    background-color: #f8f9fa; /* Very light gray */
-    opacity: 0.8;
-}
-.completed {
-    background-color: var(--status-completed);
-    color: var(--status-completed-text);
-}
+/* Status Tag Colors (Reusing existing status colors) */
+.status-tag.completed { background-color: var(--color-main-green, #00796b); }
+.status-tag.in-progress { background-color: #ffc107; color: var(--color-text-dark, #333); }
+.status-tag.confirmed { background-color: #17a2b8; } /* Scheduled/Remaining */
+.status-tag.cancelled { background-color: #dc3545; }
 
 
-/* In Progress Appointment Item Styling - HIGHLIGHTED */
-.appointment-item.in-progress {
-    /* ⭐ Requested background color and box-shadow for 'in-progress' */
-    background-color: #fff8e1; /* Light yellow/amber background */
-    border: 1px solid #ffc107; 
-    border-radius: 8px; 
-    /* Box shadow for a noticeable lift */
-    box-shadow: 0 4px 12px rgba(255, 193, 7, 0.2); 
-    padding: 19px; /* Adjust padding due to border and shadow */
-    margin: 10px 0; /* Give it space */
-    border-bottom: 1px solid #ffc107; /* Ensures continuity */
-}
-.in-progress {
-    background-color: var(--status-inprogress);
-    color: var(--status-inprogress-text);
+/* --- 2. Patient Info Column (Prominent) --- */
+.appointment-grid .patient-info {
+    flex-grow: 1; /* Takes up the primary available space */
+    min-width: 150px;
 }
 
-/* Upcoming / Scheduled Appointment Item Styling (Remaining) */
-/* We style both 'scheduled' and 'upcoming' as "remaining" */
-.appointment-item.scheduled, .appointment-item.upcoming {
-    background-color: #ffffff; /* Clean white for remaining */
-    border-left: 5px solid var(--status-scheduled); /* A subtle marker */
-    padding-left: 15px;
-    padding-right: 20px;
-}
-
-.scheduled, .upcoming {
-    background-color: var(--status-scheduled);
-    color: var(--status-scheduled-text);
-}
-
-/* --- Other Styles (UNCHANGED) --- */
-
-.patient-info .name {
+.appointment-grid .patient-info .name {
+    font-size: 16px;
     font-weight: 600;
-    color: var(--color-main-green);
-    margin-bottom: 3px;
-    font-size: 15px;
+    color: var(--color-main-blue, #007bff); /* Highlight the patient name */
+    margin-bottom: 2px;
 }
 
-.patient-info .details {
+/* --- 3. Complaint/Details Column (Secondary Info) --- */
+.appointment-grid .complaint {
+    flex-shrink: 0; /* Prevents it from being squeezed */
+    width: 35%; /* Gives it a fixed proportion of space */
+    text-align: right; /* Align details to the right */
+}
+
+.appointment-grid .complaint .details {
     font-size: 13px;
-    color: var(--color-text-muted);
+    color: var(--color-text-muted, #666);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
-.complaint {
-    font-size: 14px;
-    color: #495057;
+/* ====================================================================
+// ⭐ FILTER TABS (MAIN BAR) & SINGLE VIEW CONTAINERS
+// ==================================================================== */
+
+/* --- Hiding the old simultaneous lists --- */
+.appointments-box-container, .list-box-header, .schedule-panel {
+    display: none; 
 }
 
-.actions {
+
+/* === NEW: FILTER TABS/BUTTONS CONTAINER STYLES === */
+.appointment-filter-tabs-container {
+    padding-top: 20px; 
+    
     display: flex;
-    justify-content: flex-end;
+    flex-wrap: wrap;
     gap: 10px;
+    margin-bottom: 30px;
+    
+    /* ⭐ Enhanced Bar Look ⭐ */
+    background-color: #f8f8f8;
+    border-radius: 12px;
+    padding: 15px; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--color-border-light, #e0e0e0);
 }
 
-.completed-action-text {
-    font-size: 14px;
+.appointment-filter-tabs-container .filter-btn {
+    padding: 10px 18px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    min-width: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+}
+
+.appointment-filter-tabs-container .filter-inactive {
+    background-color: #fff;
+    color: #555;
+    border-color: #e0e0e0;
+}
+
+.appointment-filter-tabs-container .filter-inactive:hover {
+    background-color: #eaf2f8; 
+    border-color: #b3cde0;
+    transform: translateY(-1px);
+}
+
+/* Active State Colors */
+.appointment-filter-tabs-container .filter-active {
+    color: white; 
     font-weight: 600;
-    color: var(--status-completed-text);
-    padding: 8px 15px;
-    min-width: 140px; 
-    text-align: right;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transform: translateY(-1px);
+    border-color: transparent;
+}
+
+/* Specific Active Colors based on statusClass */
+.appointment-filter-tabs-container .filter-active.total { 
+    background-color: #5bc0de;
+}
+.appointment-filter-tabs-container .filter-active.completed { 
+    background-color: var(--color-main-green, #00796b);
+}
+.appointment-filter-tabs-container .filter-active.in-progress { 
+    background-color: #ffc107;
+    color: var(--color-text-dark, #333); 
+}
+.appointment-filter-tabs-container .filter-active.scheduled {
+    background-color: #17a2b8;
+}
+.appointment-filter-tabs-container .filter-active.cancelled { 
+    background-color: #dc3545;
+}
+
+
+/* === SINGLE APPOINTMENT VIEW CONTAINER STYLES (The List Box) === */
+.single-appointment-view {
+    margin-top: 30px;
+}
+
+.view-title {
+    font-size: 22px;
+    font-weight: 700;
+    padding: 15px 20px;
+    margin-bottom: 0;
+    border-radius: 12px 12px 0 0;
+    display: flex;
+    align-items: center;
+    color: white;
+    background-image: linear-gradient(to right, #4a4a4a, #6c757d); 
+}
+
+/* Match the view title colors to the active button colors */
+.view-title-total { 
+    background-color: #5bc0de; 
+    background-image: linear-gradient(to right, #5bc0de, #46b8da); 
+} 
+.view-title-completed { 
+    background-color: var(--color-main-green, #00796b); 
+    background-image: linear-gradient(to right, #00796b, #004d40); 
+}
+.view-title-in-progress { 
+    background-color: #ffc107; 
+    background-image: linear-gradient(to right, #ffc107, #ff9800); 
+    color: var(--color-text-dark, #333); 
+}
+.view-title-scheduled { 
+    background-color: #17a2b8; 
+    background-image: linear-gradient(to right, #17a2b8, #138496); 
+} 
+.view-title-cancelled { 
+    background-color: #dc3545; 
+    background-image: linear-gradient(to right, #dc3545, #c82333); 
+}
+
+/* --- Appointment List Box inside the Single View --- */
+.single-appointment-view .appointment-list-box {
+    width: 100%;
+    background-color: #ffffff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    
+    margin-top: 0;
+    border-radius: 0 0 12px 12px;
+    border: 1px solid var(--color-border-light, #e0e0e0);
+    border-top: none; 
+    padding: 0; 
+}
+
+
+/* ====================================================================
+// ⭐ MEDIA QUERIES (Responsive Design)
+// ==================================================================== */
+
+@media (max-width: 900px) {
+    /* Adjust the grid for smaller screens */
+    .appointment-grid {
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: flex-start;
+    }
+
+    .appointment-grid .time-info {
+        order: 1; /* Top-left */
+        width: auto;
+    }
+
+    .appointment-grid .patient-info {
+        order: 2; /* Top-right */
+        flex-grow: 1;
+        text-align: right;
+    }
+
+    .appointment-grid .complaint {
+        order: 3; /* Bottom, full width */
+        width: 100%;
+        text-align: left;
+    }
+}
+
+@media (max-width: 768px) {
+    .appointment-filter-tabs-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .appointment-filter-tabs-container .filter-btn {
+        min-width: 100%;
+    }
+    .view-title {
+        font-size: 18px;
+    }
 }

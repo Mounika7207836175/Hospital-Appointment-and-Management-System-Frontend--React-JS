@@ -10,17 +10,13 @@ const PatientNavbar = () => {
     const location = useLocation();
     const navigate = useNavigate();
 
-    // Access user data and logout function from AuthContext
     const { user, logout } = useAuth();
-    
-    // Tabs matching the Patient Dashboard design tabs
+
     const tabs = [
         { name: 'Dashboard', path: '/patient' }, 
         { name: 'Medical History', path: '/patient/medical-records' },
         { name: 'Appointments', path: '/patient/appointments' },
         { name: 'Book Appointment', path: '/patient/book-appointment' },
-        // { name: 'Notifications', path: '/patient/notifications' },
-        // { name: 'Profile', path: '/patient/profile' }
     ];
 
     //  Dynamic Name Logic:

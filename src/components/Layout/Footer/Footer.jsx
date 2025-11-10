@@ -14,7 +14,7 @@ const Footer = () => {
       <div className="footer-contact">
         <div className="footer-item">
           <img src={phoneIcon} alt="Phone" className="footer-icon" />
-          <span>Emergency: 102 | Support: +91-1800-XXX-XXXX</span>
+          <span>Emergency: 108 | Support: +91-1800-XXX-XXXX</span>
         </div>
         <div className="footer-item">
           <img src={emailIcon} alt="Email" className="footer-icon" />
@@ -44,7 +44,7 @@ const Footer = () => {
 
 
       <div className="footer-bottom">
-        <p>© 2024 HealthBook. All rights reserved.</p>
+        <p>© 2025 HealthBook. All rights reserved.</p>
         <p>Made with ❤️ in India</p>
       </div>
     </footer>

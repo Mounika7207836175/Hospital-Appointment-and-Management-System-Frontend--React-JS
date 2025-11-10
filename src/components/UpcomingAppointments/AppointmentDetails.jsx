@@ -2,18 +2,13 @@ import React, { useState } from 'react'; // <-- Ensure useState is imported
 import './UpcomingAppointments.css'; 
 import AppointmentDetailsDisplay from './AppointmentDetailsDisplay'; 
 import { cancelAppointment } from '../../api/AppointmentApi'; 
-
-// The 'onCancelSuccess' prop is added to communicate status change to the parent.
 export const AppointmentDetails = ({ appointment, onClose, onCancelSuccess }) => { 
-    // FIX: Move all Hook calls to the very top, before any conditional logic or returns.
+
     const [isCancelling, setIsCancelling] = useState(false);
     const [cancelError, setCancelError] = useState(null);
 
-    // Conditional return MUST come AFTER all hooks are called
     if (!appointment) return null;
 
-    // Check if the appointment is in a status that allows cancellation
-    // We only allow cancellation if status is Confirmed/Scheduled (and not in the past, which is checked by the parent logic)
     const isCancellable = (appointment.status === 'Confirmed' || appointment.status === 'Scheduled');
     
     
@@ -50,7 +45,6 @@ export const AppointmentDetails = ({ appointment, onClose, onCancelSuccess }) =>
                     <button className="patient-close-btn" onClick={onClose}>&times;</button>
                 </div>
                 
-                {/* Display Cancellation Error */}
                 {cancelError && (
                     <div className="alert-error" style={{padding: '10px', backgroundColor: '#fee', color: '#c00', marginBottom: '15px', borderRadius: '4px', textAlign: 'center'}}>
                         {cancelError}

@@ -1,22 +1,32 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom'; // Import useNavigate
 import './AdminDashboardLayout.css';
-
+ 
 const getInitials = (name) => {
   if (!name) return '';
   const parts = String(name).trim().split(/\s+/);
   return (parts[0][0] + (parts[parts.length - 1]?.[0] || '')).toUpperCase();
 };
-
+ 
 const BASE_URL = 'https://localhost:7243';
-
+ 
 const AdminDashboardLayout = () => {
   const [activeTab, setActiveTab] = useState('pendingDoctors');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
-
+ 
   const [pendingDoctors, setPendingDoctors] = useState([]);
   const [pendingStaff, setPendingStaff] = useState([]);
-
+ 
+  const navigate = useNavigate(); // Initialize navigate
+ 
+  //  Logout handler
+  const handleLogout = () => {
+    // Clear any auth tokens or session data if needed
+    localStorage.removeItem('authToken'); // Example
+    navigate('/sign-in'); // Redirect to Sign-In page
+  };
+ 
   // Tab configuration
   const tabCfg = useMemo(() => {
     if (activeTab === 'pendingDoctors') {
@@ -34,16 +44,16 @@ const AdminDashboardLayout = () => {
       idKey: 'staffId',
     };
   }, [activeTab]);
-
+ 
   const currentRows = activeTab === 'pendingDoctors' ? pendingDoctors : pendingStaff;
-
+ 
   // Fetch function
   const fetchPending = async (which) => {
     const cfg =
       which === 'pendingDoctors'
         ? { url: `${BASE_URL}/api/doctors/pending`, sink: setPendingDoctors }
         : { url: `${BASE_URL}/api/Staff/pending`, sink: setPendingStaff };
-
+ 
     try {
       setIsLoading(true);
       setError(null);
@@ -57,20 +67,20 @@ const AdminDashboardLayout = () => {
       setIsLoading(false);
     }
   };
-
+ 
   // Load both initially
   useEffect(() => {
     (async () => {
       await Promise.all([fetchPending('pendingDoctors'), fetchPending('pendingStaff')]);
     })();
   }, []);
-
+ 
   // Refetch when tab changes
   useEffect(() => {
     fetchPending(activeTab);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeTab]);
-
+ 
   // Approve action
   const handleApprove = async (row) => {
     const id = row?.[tabCfg.idKey];
@@ -84,7 +94,7 @@ const AdminDashboardLayout = () => {
       alert('Error approving record');
     }
   };
-
+ 
   const summaryCards = [
     {
       key: 'pendingDoctors',
@@ -102,18 +112,18 @@ const AdminDashboardLayout = () => {
       bgColor: '#fff8e1',
       iconColor: '#fbc02d',
     },
-    // { key: 'approved', label: 'Total Approved', count: 0, icon: '✔', bgColor: '#e8f5e9', iconColor: '#4caf50' },
-    // { key: 'rejected', label: 'Total Rejected', count: 0, icon: '✖', bgColor: '#ffebee', iconColor: '#f44336' },
   ];
-
+ 
   return (
     <div className="admin-dashboard">
       <header className="dashboard-header">
         <h2>Admin Dashboard</h2>
         <p>Manage doctor and staff approvals</p>
-        <button className="logout-btn">Logout</button>
+        <button className="logout-btn" onClick={handleLogout}>
+          Logout
+        </button>
       </header>
-
+ 
       {/* Summary cards */}
       <div className="summary-cards">
         {summaryCards.map((card) => (
@@ -138,12 +148,12 @@ const AdminDashboardLayout = () => {
           </button>
         ))}
       </div>
-
+ 
       {/* Approval table */}
       <section className="approval-section">
         <h3>{activeTab === 'pendingDoctors' ? 'Pending Doctors' : 'Pending Staff'}</h3>
         <p>Review and approve {activeTab === 'pendingDoctors' ? 'doctor' : 'staff'} registrations</p>
-
+ 
         <div className="tabs">
           <button
             className={`tab-btn ${activeTab === 'pendingDoctors' ? 'active' : ''}`}
@@ -158,11 +168,11 @@ const AdminDashboardLayout = () => {
             Staff
           </button>
         </div>
-
+ 
         <div className="table-container">
           {isLoading && <p>Loading...</p>}
           {error && <p style={{ color: 'red' }}>Error: {error}</p>}
-
+ 
           {!isLoading && !error && (
             <table className="approval-table">
               <thead>
@@ -182,7 +192,7 @@ const AdminDashboardLayout = () => {
                     </td>
                   </tr>
                 )}
-
+ 
                 {currentRows.map((row) => {
                   const id = row?.[tabCfg.idKey];
                   const email = row?.email || row?.userEmail || '-';
@@ -195,7 +205,7 @@ const AdminDashboardLayout = () => {
                     activeTab === 'pendingDoctors'
                       ? row?.yearOfRegistration || '-'
                       : row?.year || row?.yearOfJoining || '-';
-
+ 
                   return (
                     <tr key={`${tabCfg.idKey}-${id}`}>
                       <td>
@@ -226,5 +236,5 @@ const AdminDashboardLayout = () => {
     </div>
   );
 };
-
-export default AdminDashboardLayout;
+ 
+export default AdminDashboardLayout

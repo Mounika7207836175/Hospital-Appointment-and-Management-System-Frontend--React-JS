@@ -15,7 +15,7 @@ const Header = () => {
         </div>
       </div>
       <div className="header-emergency">
-        📞 Emergency: 102 🔔
+        📞 Emergency: 108 🔔
       </div>
     </header>
   );

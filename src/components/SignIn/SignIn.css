@@ -1,51 +1,54 @@
-/* --- COLOR PALETTE (Based on Figma) --- */
 :root {
-    --color-main-green: #00796b; /* MediTrack Green */
-    --color-link-green: #1a967a; /* Forgot Password / Create Account link */
-    --color-check-green: #388e3c; /* Checkmark green */
-    --color-bg-light: #f7fcf7; /* Light background of the left panel */
-    --color-input-bg: #f5f5f5; /* Light grey background for form inputs (Figma) */
-    --color-text-dark: #333333; /* Dark text for headings */
-    --color-text-muted: #666666; /* Muted text */
-
-    /* Portal Colors (Accurate to images) */
-    --color-patient-bg: #e6f7ff; /* Very light blue */
+    --color-main-green: #00796b;
+    --color-link-green: #1a967a;
+    --color-check-green: #388e3c;
+    --color-bg-light: #f7fcf7;
+    --color-input-bg: #f5f5f5;
+    --color-text-dark: #333333;
+    --color-text-muted: #666666;
+    --color-patient-bg: #e6f7ff;
     --color-patient-border: #99ccff;
     --color-patient-icon: #4b8af7; 
-
     --color-doctor-bg: #e8f5e9;
     --color-doctor-border: #c8e6c9;
     --color-doctor-icon: #388e3c; 
-
     --color-staff-bg: #f3f0ff;
     --color-staff-border: #dcd3ff;
     --color-staff-icon: #9c27b0; 
-
-    --color-admin-bg: #fff5e6; /* Light orange/peach */
+    --color-admin-bg: #fff5e6;
     --color-admin-border: #ffcc80;
-    --color-admin-icon: #ff9800; /* Orange */
+    --color-admin-icon: #ff9800;
 }
 
-/* Global Styles */
 .text-main-green { color: var(--color-main-green) !important; }
 .text-link-green { color: var(--color-link-green) !important; }
 .text-check-green { color: var(--color-check-green) !important; }
 .text-dark-heading { color: var(--color-text-dark) !important; }
 .text-muted { color: var(--color-text-muted) !important; }
 
+.back-button-wrapper {
+    display: flex;
+    justify-content: flex-start; /* Align to left */
+}
 
-/* --- LAYOUT AND SCROLL FIX (Main Fix) --- */
-/* .signin-page-wrapper {
-    min-height: 100vh;
-    overflow: hidden; 
-} */
+.custom-back-btn {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #00796b;
+    border-color: #00796b;
+    transition: all 0.3s ease;
+}
 
+.custom-back-btn:hover {
+    background-color: #37a699;
+    /* color: white; */
+}
 .signin-page-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  background-color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #fff;
 }
 
 .input-group-text {
@@ -57,8 +60,6 @@
     background-color: var(--color-bg-light); 
     border-right: 1px solid #e0e0e0;
     padding: 3rem 5rem;
-    
-    /* FIX: Tightly pack content to the top */
     display: flex;
     flex-direction: column;
     justify-content: flex-start; 
@@ -76,7 +77,6 @@
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
 }
 
-/* --- BACK TO HOME STYLING (Theming) --- */
 .back-link {
     display: flex;
     align-items: center;
@@ -98,7 +98,6 @@
     color: var(--color-main-green); 
 }
 
-/* --- BRANDING --- */
 .logo {
     background-color: var(--color-main-green); 
     color: white;
@@ -118,7 +117,6 @@
     color: var(--color-main-green) !important;
 }
 
-/* --- ROLE BUTTONS --- */
 .select-role-title {
     color: var(--color-main-green) !important; 
 }
@@ -146,7 +144,6 @@
 }
 
 
-/* --- FORM STYLING (Figma Input Fixes) --- */
 .form-label {
     color: var(--color-text-muted) !important; 
     font-weight: 500;
@@ -168,44 +165,42 @@
     box-shadow: 0 0 0 0.1rem rgba(0, 121, 107, 0.1);
 }
 
-/* PASSWORD INPUT GROUP FIXES */
 .input-group.password-input-group {
-    border-radius: 10px; /* Apply border-radius to the whole group */
-    overflow: hidden; /* Crucial to clip internal borders */
-    background-color: var(--color-input-bg); /* Consistent background */
-    border: 1px solid transparent; /* Mimic default custom-input border */
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: var(--color-input-bg);
+    border: 1px solid transparent;
 }
 
 .input-group.password-input-group:focus-within {
-    background-color: white; /* White background on focus */
-    border-color: var(--color-main-green); /* Green border on focus */
-    box-shadow: 0 0 0 0.1rem rgba(0, 121, 107, 0.1); /* Subtle shadow on focus */
+    background-color: white;
+    border-color: var(--color-main-green);
+    box-shadow: 0 0 0 0.1rem rgba(0, 121, 107, 0.1);
 }
 
 .password-input-group .form-control {
-    background-color: transparent; /* Make input transparent so group background shows */
-    border: none; /* Remove individual input border */
-    box-shadow: none; /* Remove individual input shadow */
-    padding-right: 0; /* Adjust padding to fit icon closer */
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    padding-right: 0;
 }
 .password-input-group .form-control:focus {
-    background-color: transparent; /* Ensure transparent on focus */
+    background-color: transparent;
     box-shadow: none;
 }
 
 .password-input-group .password-toggle {
-    background-color: transparent; /* Make toggle transparent so group background shows */
-    border: none; /* Remove individual toggle border */
+    background-color: transparent;
+    border: none;
     color: #888;
-    padding-right: 1rem; /* Adjust padding for visual balance */
-    padding-left: 0.5rem; /* Add some padding to the left of the icon */
+    padding-right: 1rem;
+    padding-left: 0.5rem;
     cursor: pointer;
-    display: flex; /* Use flex to center the icon */
-    align-items: center; /* Center icon vertically */
+    display: flex;
+    align-items: center;
 }
 
 
-/* Custom Sign In Button */
 .custom-btn-success {
     background-color: var(--color-main-green);
     border-color: var(--color-main-green);
@@ -219,7 +214,6 @@
     border-color: #00665c;
 }
 
-/* --- DYNAMIC PORTAL BOX STYLING --- */
 .portal-info-box {
     border-radius: 12px;
     width: 100%;
@@ -237,23 +231,18 @@
     border: 1px solid;
 }
 
-/* Patient (Light Blue) */
 .info-patient { background-color: var(--color-patient-bg); border: 1px solid var(--color-patient-border); }
 .text-patient-blue { background-color: white; border-color: var(--color-patient-border); color: var(--color-patient-icon); }
 
-/* Doctor (Light Green) */
 .info-doctor { background-color: var(--color-doctor-bg); border: 1px solid var(--color-doctor-border); }
 .text-doctor-green { background-color: white; border-color: var(--color-doctor-border); color: var(--color-doctor-icon); }
 
-/* Staff (Light Purple) */
 .info-staff { background-color: var(--color-staff-bg); border: 1px solid var(--color-staff-border); }
 .text-staff-purple { background-color: white; border-color: var(--color-staff-border); color: var(--color-staff-icon); }
 
-/* Admin (Light Orange) */
 .info-admin { background-color: var(--color-admin-bg); border: 1px solid var(--color-admin-border); }
 .text-admin-orange { background-color: white; border-color: var(--color-admin-border); color: var(--color-admin-icon); }
 
-/* Checklist Checkmark */
 .checklist .check-icon {
     color: var(--color-check-green); 
     font-size: 1rem;

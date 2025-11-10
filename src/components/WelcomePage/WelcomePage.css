@@ -1,9 +1,9 @@
-.welcome-page {
+ .welcome-page {
   font-family: 'Segoe UI', sans-serif;
   background-color: #ffffff;
   padding: 40px 20px;
 }
-
+ 
 /* Section 1: Image + Message */
 .intro-section {
   display: flex;
@@ -13,63 +13,63 @@
   gap: 30px;
   margin-bottom: 40px;
 }
-
+ 
 .intro-image {
   flex: 1;
   min-width: 300px;
   max-width: 500px;
 }
-
+ 
 .intro-image img {
   width: 100%;
   height: auto;
   object-fit: cover;
   border-radius: 10px;
 }
-
+ 
 .intro-message {
   flex: 1;
   min-width: 300px;
   max-width: 500px;
   text-align: center;
 }
-
+ 
 .intro-message h2 {
   font-size: 28px;
   color: #00bfa5;
   margin-bottom: 10px;
 }
-
+ 
 .intro-message p {
   font-size: 16px;
   color: #555;
   margin-bottom: 25px;
 }
-
+ 
 .stats {
   display: flex;
   justify-content: center;
   gap: 30px;
 }
-
+ 
 .stat-box {
   background-color: #f0f0f0;
   padding: 15px 20px;
   border-radius: 8px;
   text-align: center;
 }
-
+ 
 .stat-box strong {
   font-size: 22px;
   color: #00bfa5;
   display: block;
 }
-
+ 
 .stat-box span {
   font-size: 14px;
   color: #333;
 }
-
+ 
 /* Section 2: Get Started */
 .get-started {
   background-color: #ffffff;
@@ -82,26 +82,26 @@
   max-width: 1000px;
   margin: 0 auto;
 }
-
+ 
 .get-started h3 {
   font-size: 22px;
   color: #00bfa5;
   margin-bottom: 10px;
 }
-
+ 
 .get-started p {
   font-size: 14px;
   color: #666;
   margin-bottom: 20px;
 }
-
+ 
 .options {
   display: flex;
   gap: 20px;
   justify-content: center;
   flex-wrap: wrap;
 }
-
+ 
 .option-card {
   background-color: white;
   border: 1px solid #ddd;
@@ -116,19 +116,19 @@
   align-items: center;
   justify-content: center;
 }
-
+ 
 .option-card h4 {
   font-size: 18px;
   color: #00bfa5;
   margin-bottom: 10px;
 }
-
+ 
 .option-card p {
   font-size: 14px;
   color: #666;
   margin-bottom: 15px;
 }
-
+ 
 .btn {
   padding: 10px 20px;
   border-radius: 6px;
@@ -136,16 +136,16 @@
   cursor: pointer;
   border: none;
 }
-
-
-
+ 
+ 
+ 
 .register-btn {
   background-color: white;
   color: #00bfa5;
   border: 2px solid #00bfa5;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
-
+ 
 .register-btn:hover {
   background-color: #00bfa5;
   color: white;
@@ -156,7 +156,7 @@
   border: 2px solid #00bfa5;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
-
+ 
 .signin-btn:hover {
   background-color: #00bfa5;
   color: white;
@@ -166,17 +166,17 @@
   .intro-section {
     flex-direction: column;
   }
-
+ 
   .intro-image,
   .intro-message {
     max-width: 100%;
   }
-
+ 
   .options {
     flex-direction: column;
     align-items: center;
   }
-
+ 
   .option-card {
     width: 100%;
     max-width: 300px;

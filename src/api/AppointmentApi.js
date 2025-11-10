@@ -1,8 +1,9 @@
 import axios from "axios";
 
-// CRITICAL FIX: Base URL set to HTTPS and 7243 based on Swagger/Error feedback
 const API_BASE_URL = 'https://localhost:7243/api'; 
+
 const getAuthToken = () => localStorage.getItem('token');
+
 const calculateFee = (specialization) => {
     // Logic: General Doctor fee is 1000, all others are 1500.
     if (specialization && specialization.toLowerCase().includes('general')) {
@@ -175,8 +176,6 @@ export const bookAppointment = async (payload) => {
     console.log(response.data);
     return response.data;
 };
- 
-// --- Fetch Patient Appointments ---
 export const fetchPatientAppointments = async (patientId) => {
     const token = localStorage.getItem('token'); 
 
@@ -198,10 +197,6 @@ export const fetchPatientAppointments = async (patientId) => {
     }
 };
 
-/**
- * FINAL FIX: Cancellation function is converted to use AXIOS and the correct secure URL (7243).
- * It uses the DELETE method, matching the C# controller ([HttpDelete("{id}")]).
- */
 export const cancelAppointment = async (appointmentId) => {
     const token = getAuthToken();
     if (!token) throw new Error('Authentication token missing for appointment cancellation.');
@@ -217,8 +212,6 @@ export const cancelAppointment = async (appointmentId) => {
             },
         });
 
-        // Axios throws an error for 4xx/5xx status codes, so we only handle successful 2xx codes here.
-        // The backend returns 200 OK on success, which means response.data contains the message.
         return response.data; 
         
     } catch (error) {
